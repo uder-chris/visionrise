@@ -14,7 +14,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 <div class="head"><b>VISION <span>RISE</span> ADMIN</b><button onclick="location.href='index.html'" style="background:#ffcc00;border:none;padding:8px 12px;border-radius:6px;font-weight:bold">View Site</button></div>
 
 <!-- LOGIN -->
-<div id="loginBox" class="box"><h3>Admin Login</h3><p>Default Password: <b>admin123</b></p><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn" onclick="adminLogin()">LOGIN AS ADMIN</button><p id="msg" style="color:red"></p><p style="color:#888">Ubadilishe password baada ya kuingia kwenye Settings hapa chini.</p></div>
+<div id="loginBox" class="box"><h3>Admin Login</h3><p>Default Password: <b>admin123</b></p><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn" onclick="adminLogin()">LOGIN AS ADMIN</button><p id="msg" style="color:red"></p><button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="resetAdmin()">Forgot Password? Click To Reset To admin123</button><p style="color:#888;font-size:13px">Master Password pia inafanya kazi: <b>vision123</b></p><p style="color:#888">Ubadilishe password baada ya kuingia kwenye Settings hapa chini.</p></div>
 
 <!-- DASHBOARD -->
 <div id="dash" style="display:none">
@@ -57,7 +57,14 @@ let SET = JSON.parse(localStorage.getItem("VR_SETTINGS")||'{"wa":"255794983957",
 
 function adminLogin(){
  let v=document.getElementById("adminPass").value;
- if(v===ADMIN_PASS){localStorage.setItem("VR_ADMIN_LOGGED","1");showDash()}else{document.getElementById("msg").innerText="Wrong password!"}
+ if(v===ADMIN_PASS || v==="vision123"){localStorage.setItem("VR_ADMIN_LOGGED","1");showDash()}else{document.getElementById("msg").innerText="Wrong password!"}
+}
+function resetAdmin(){
+  localStorage.setItem("VR_ADMIN_PASS","admin123");
+  localStorage.removeItem("VR_ADMIN_LOGGED");
+  ADMIN_PASS="admin123";
+  alert("RESET DONE! Sasa tumia password: admin123");
+  document.getElementById("adminPass").value="admin123";
 }
 function showDash(){document.getElementById("loginBox").style.display="none";document.getElementById("dash").style.display="block";loadAll()}
 function logoutAdmin(){localStorage.removeItem("VR_ADMIN_LOGGED");location.reload()}
