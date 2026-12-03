@@ -144,4 +144,25 @@ function showCat(el,cat){document.querySelectorAll('#leftCat div').forEach(d=>d.
 showCat(document.querySelector('#leftCat div'),'Recommend');
 let sec=5*3600+30*60+43;setInterval(()=>{sec--;if(sec<0)sec=5*3600;let h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;document.getElementById("th").innerText=String(h).padStart(2,'0');document.getElementById("tm").innerText=String(m).padStart(2,'0');document.getElementById("ts").innerText=String(s).padStart(2,'0')},1000);
 renderCart();updateCounts();
+</script><script>
+function applyShopSettings(){
+  let s=JSON.parse(localStorage.getItem("VR_SETTINGS")||"{}");
+  if(!s.name && !s.phone) return;
+  // Badilisha Jina kila mahali
+  document.querySelectorAll("h1,h2,b").forEach(el=>{
+    if(el.innerText && el.innerText.includes("VISION")) el.innerText = s.name ? s.name.toUpperCase() : el.innerText;
+  });
+  // Badilisha Namba kila mahali - header, footer, contact
+  document.querySelectorAll("[data-shop-phone], .shop-phone, #shopPhoneDisplay").forEach(el=>{ el.innerText = s.phone; });
+  // Weka kwenye footer / header kama haipo
+  let footer = document.querySelector("footer, .footer");
+  if(footer && s.phone && !footer.innerText.includes(s.phone)){
+    footer.innerHTML += "<br>Phone: "+s.phone;
+  }
+  // Weka Jina kwenye title
+  if(s.name) document.title = s.name + " - Clothes & Outfits";
+}
+// Run on load + kila baada ya sekunde 1 - ili ikibadilika Admin, Site Kuu ibadilike mara moja
+window.addEventListener("load", applyShopSettings);
+setInterval(applyShopSettings, 1000);
 </script></body></html>

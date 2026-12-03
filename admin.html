@@ -121,4 +121,22 @@ function saveSettings(){
  let np=document.getElementById("setPass").value; if(np){ADMIN_PASS=np; localStorage.setItem("VR_ADMIN_PASS",np)}
  localStorage.setItem("VR_SETTINGS",JSON.stringify(SET)); alert("Settings Saved!");
 }
+</script><script>
+function saveShopSettings(){
+  let name=document.getElementById("shopName")?.value || document.getElementById("settingShopName")?.value || "VISION RISE";
+  let phone=document.getElementById("shopPhone")?.value || document.getElementById("settingPhone")?.value || "";
+  let email=document.getElementById("shopEmail")?.value || "";
+  let s={name:name, phone:phone, email:email};
+  localStorage.setItem("VR_SETTINGS", JSON.stringify(s));
+  alert("Saved! Now it will show on Main Site too");
+  location.reload();
+}
+function loadShopSettings(){
+  let s=JSON.parse(localStorage.getItem("VR_SETTINGS")||"{}");
+  if(document.getElementById("shopName")) document.getElementById("shopName").value=s.name||"VISION RISE";
+  if(document.getElementById("shopPhone")) document.getElementById("shopPhone").value=s.phone||"";
+  if(document.getElementById("settingShopName")) document.getElementById("settingShopName").value=s.name||"";
+  if(document.getElementById("settingPhone")) document.getElementById("settingPhone").value=s.phone||"";
+}
+loadShopSettings();
 </script></body></html>
