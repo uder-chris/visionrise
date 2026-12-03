@@ -26,12 +26,17 @@
 .cart-row{background:#fff;padding:12px;border-radius:10px;margin:10px 0;display:flex;gap:10px}.cart-row img{width:70px;height:70px;object-fit:cover;border-radius:8px}.cart-row b{font-size:17px}.cart-row button{border:none;background:#eee;padding:6px 10px;border-radius:6px}
 .set-row{background:#fff;padding:16px;border-bottom:1px solid #f0f0f0;font-size:19px;display:flex;align-items:center;cursor:pointer}.set-row span{margin-left:auto;color:#888}.set-row img{width:44px;height:44px;border-radius:50%;margin-right:10px;background:#eee}
 .logout{margin:16px;background:#bbb;color:#fff;text-align:center;padding:14px;font-size:19px;font-weight:bold;border-radius:6px;cursor:pointer}
+
+.icon-img{width:54px;height:54px;object-fit:cover;border-radius:50%;border:2px solid #ffcc00;display:block;margin:0 auto 4px}
+.icon-img2{width:58px;height:58px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 4px}
+.order-img{width:42px;height:42px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px}
+.my-img{width:28px;height:28px;object-fit:cover;border-radius:50%}
 </style></head><body>
 <div class="page show" id="pHome">
 <div class="top"><div class="search"><span>🔍</span><input id="searchIn" placeholder="Search in Vision Rise..." oninput="doSearch()"><b>VISION RISE</b></div></div>
 <div class="banner"><h1>VISION <span>RISE</span> MEGA SALE</h1><p>The Best Time To Buy - Up To 40% OFF</p><br><span>🎄 see it, believe it, rise to achieve it</span></div>
-<div class="icons"><div onclick="showWish()"><span>❤️</span>Wish List (<span id="wCount">0</span>)</div><div onclick="fc('all')"><span>📦</span>Wholesale</div><div onclick="fc('all')"><span>🏷️</span>Bargain Zone</div><div onclick="fc('all')"><span>🆕</span>New Arrival</div></div>
-<div class="cats"><div onclick="fc('Dress')"><span>👗</span>Dresses</div><div onclick="fc('T-Shirt')"><span>👕</span>Tops</div><div onclick="fc('Shirt')"><span>👔</span>Shirts</div><div onclick="fc('Cap')"><span>🧢</span>Caps</div></div>
+<div class="icons"><div onclick="showWish()"><img class="icon-img2" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=200">Wish List (<span id="wCount">0</span>)</div><div onclick="fc('all')"><img class="icon-img2" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=200">Wholesale</div><div onclick="fc('all')"><img class="icon-img2" src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=200">Bargain Zone</div><div onclick="fc('all')"><img class="icon-img2" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200">New Arrival</div></div>
+<div class="cats"><div onclick="fc('Dress')"><img class="icon-img" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200">Dresses</div><div onclick="fc('T-Shirt')"><img class="icon-img" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200">Tops</div><div onclick="fc('Shirt')"><img class="icon-img" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200">Shirts</div><div onclick="fc('Cap')"><img class="icon-img" src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=200">Caps</div></div>
 <div class="black"><h2>BLACK FRIDAY</h2><p>The Lowest Price - All Good Sales</p><b>UP TO 90% OFF</b></div>
 <div class="flash"><div>Flash Sale <small>-6%</small></div><div class="timer"><span id="th">05</span> : <span id="tm">30</span> : <span id="ts">43</span></div></div>
 <div class="grid2"><div class="box2" onclick="fc('Dress')"><small>HOT Up To 70% Off</small><br><b>Women's Clothing</b><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500"></div><div class="box2" onclick="fc('Shirt')"><small>The Lowest Price</small><br><b>Men's Clothing</b><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"></div><div class="box2" onclick="fc('Jeans')"><small>Up To 80% Off</small><br><b>Jeans & Bags</b><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"></div><div class="box2" onclick="fc('Hoodie')"><small>Up To 70% Off</small><br><b>Hoodies</b><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"></div></div>
@@ -47,10 +52,10 @@
 <div class="my-card"><img src="logo.jpg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'"><div><b id="myName">ZO4GQ</b> <span style="font-size:20px" onclick="editName()">✏️</span><br><span class="vip" id="myVip">VIP 0</span></div></div>
 <div class="order-head"><span>My Orders</span><a href="#" onclick="showOrders()">View All</a></div>
 <div class="order-icons">
-<div onclick="filterOrders('Pending Payment')"><span>⏳</span>Pending Payment<br><b id="cPending">0</b></div>
-<div onclick="filterOrders('In Transit')"><span>🚚</span>In Transit<br><b id="cTransit">0</b></div>
-<div onclick="filterOrders('Pending Feedback')"><span>💬</span>Pending Feedback<br><b id="cFeed">0</b></div>
-<div onclick="filterOrders('Refund')"><span>↩️</span>Return & Refund<br><b id="cRefund">0</b></div>
+<div onclick="filterOrders('Pending Payment')"><img class="order-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=200">Pending Payment<br><b id="cPending">0</b></div>
+<div onclick="filterOrders('In Transit')"><img class="order-img" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=200">In Transit<br><b id="cTransit">0</b></div>
+<div onclick="filterOrders('Pending Feedback')"><img class="order-img" src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=200">Pending Feedback<br><b id="cFeed">0</b></div>
+<div onclick="filterOrders('Refund')"><img class="order-img" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=200">Return & Refund<br><b id="cRefund">0</b></div>
 </div>
 <div class="myitem" onclick="showWish()">❤️ Wish List <span class="right"><span class="wCount2">0</span></span></div>
 <div class="myitem" onclick="alert('Store Followed: Vision Rise Official')">🏪 Store Followed <span class="right">1</span></div>
@@ -129,7 +134,7 @@ function doLogin(){let ph=document.getElementById("logPhone").value;let pw=docum
 function logout(){user=null;localStorage.removeItem("VR_USER");updateCounts();alert("Logged Out");show('pHome')}
 let cats=['Recommend','Clothing','Shoes','Luggage & Bags','Watch & Jewelry','Kids & Toys','Home','Beauty','Hair','Phones','Electronics'];
 document.getElementById('leftCat').innerHTML=cats.map((c,i)=>`<div class="${i==0?'a':''}" onclick="showCat(this,'${c}')">${c}</div>`).join("");
-function showCat(el,cat){document.querySelectorAll('#leftCat div').forEach(d=>d.classList.remove('a'));el.classList.add('a');document.getElementById('rightTitle').innerText=cat;let map={Clothing:['Dress','T-Shirt','Shirt','Hoodie'],Shoes:['T-Shirt'],Phones:['Cap'],Recommend:['Dress','T-Shirt','Shirt','Cap']};let list=map[cat]||['Dress','T-Shirt','Shirt','Cap','Jeans','Hoodie'];document.getElementById('rightCat').innerHTML=list.map(c=>`<div onclick="fc('${c}')"><span>${c=='Dress'?'👗':c=='T-Shirt'?'👕':c=='Shirt'?'👔':c=='Hoodie'?'🧥':c=='Jeans'?'👖':'🧢'}</span>${c}</div>`).join("");render(P.filter(p=>list.includes(p.c)),"catProds")}
+function showCat(el,cat){document.querySelectorAll('#leftCat div').forEach(d=>d.classList.remove('a'));el.classList.add('a');document.getElementById('rightTitle').innerText=cat;let map={Clothing:['Dress','T-Shirt','Shirt','Hoodie'],Shoes:['T-Shirt'],Phones:['Cap'],Recommend:['Dress','T-Shirt','Shirt','Cap']};let list=map[cat]||['Dress','T-Shirt','Shirt','Cap','Jeans','Hoodie'];document.getElementById('rightCat').innerHTML=list.map(c=>`<div onclick="fc('${c}')"><img class="icon-img" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200">${c}</div>`).join("");render(P.filter(p=>list.includes(p.c)),"catProds")}
 showCat(document.querySelector('#leftCat div'),'Recommend');
 let sec=5*3600+30*60+43;setInterval(()=>{sec--;if(sec<0)sec=5*3600;let h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;document.getElementById("th").innerText=String(h).padStart(2,'0');document.getElementById("tm").innerText=String(m).padStart(2,'0');document.getElementById("ts").innerText=String(s).padStart(2,'0')},1000);
 renderCart();updateCounts();
