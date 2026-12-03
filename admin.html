@@ -28,7 +28,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 
 <div class="tab show" id="tabProd"><div class="box"><h3>All Products - Bonyeza Edit / Delete</h3><input placeholder="Search product..." oninput="renderProds(this.value)"></div><div id="prodList"></div></div>
 
-<div class="tab" id="tabOrder"><div class="box"><h3>Orders From Customers</h3><p>Orders zinakuja hapa ukiwa na customer ame-order. Badilisha status: Pending -> In Transit -> Delivered</p></div><div id="orderList"></div><button class="btn btn-gold" style="margin:12px;width:calc(100% - 24px)" onclick="clearOrders()">Clear All Orders</button></div>
+<div class="tab" id="tabOrder"><div class="box"><h3>Orders From Customers</h3><p>Orders zinakuja hapa ukiwa na customer ame-order. Change status: Pending -> In Transit -> Delivered</p></div><div id="orderList"></div><button class="btn btn-gold" style="margin:12px;width:calc(100% - 24px)" onclick="clearOrders()">Clear All Orders</button></div>
 
 <div class="tab" id="tabAdd"><div class="box"><h3 id="addTitle">Add New Product</h3>
 <input id="pName" placeholder="Product Name - mfano: T-Shirt Vision Rise">
@@ -46,8 +46,8 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc
 
 <div class="tab" id="tabSet"><div class="box"><h3>Admin Settings</h3>
 <label>WhatsApp Number (customers wanatuma order hapa)</label><input id="setWA" placeholder="255794983957">
-<label>M-Pesa Number</label><input id="setMpesa" placeholder="0794983957 - JANUARY">
-<label>M-Pesa Name</label><input id="setMpesaName" placeholder="JANUARY">
+<label>M-Money Number</label><input id="setMpesa" placeholder="0794983957 - JANUARY">
+<label>M-Money Name</label><input id="setMpesaName" placeholder="JANUARY">
 <label>New Admin Password</label><input id="setPass" placeholder="New password">
 <button class="btn" onclick="saveSettings()">SAVE SETTINGS</button>
 </div><div class="box"><h3>Danger</h3></div></div>
@@ -68,7 +68,7 @@ function resetAdmin(){
   localStorage.setItem("VR_ADMIN_PASS","admin123");
   localStorage.removeItem("VR_ADMIN_LOGGED");
   ADMIN_PASS="admin123";
-  alert("RESET DONE! Sasa tumia password: admin123");
+  alert("RESET DONE! Now tumia password: admin123");
   document.getElementById("adminPass").value="admin123";
 }
 function showDash(){document.getElementById("loginBox").style.display="none";document.getElementById("dash").style.display="block";loadAll()}
