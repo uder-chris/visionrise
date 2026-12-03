@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ADMIN - VISION RISE</title><style>
+body{font-family:Arial;margin:0;background:#1a1a2e;color:#fff;padding:15px;padding-bottom:40px}
+h1{color:#ffcc00}h3{color:#ffcc00;border-bottom:2px solid #ffcc00;padding-bottom:5px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:6px;border:none;font-size:15px}
+.btn{background:#ffcc00;color:#3d0a5e;border:none;padding:13px;width:100%;border-radius:6px;font-weight:bold;font-size:16px;margin:6px 0}
+.btn2{background:#3d0a5e;color:#fff}.btnd{background:#e6166b;color:#fff;border:none;padding:8px 12px;border-radius:6px;font-weight:bold}
+.card{background:#fff;color:#222;padding:10px;border-radius:10px;margin:8px 0;display:flex;gap:10px;align-items:center}.card img{width:60px;height:60px;object-fit:cover;border-radius:6px}
+.box{background:#fff;color:#222;padding:14px;border-radius:10px;margin-top:12px}
+.login{text-align:center;margin-top:60px}.hidden{display:none}
+</style></head><body>
+<div id="loginBox" class="login"><h1>⚙️ VISION RISE<br>ADMIN PANEL</h1><p>For January Only - Not For Customers</p><input id="pw" type="password" placeholder="Enter Password"><button class="btn" onclick="login()">LOGIN TO ADMIN →</button></div>
+<div id="adminBox" class="hidden">
+<h1>⚙️ ADMIN PANEL</h1><p>Welcome January! Manage your shop here. Customers will never see this page.</p>
+<button class="btn btn2" onclick="window.open('index.html','_blank')">👁️ View Shop As Customer</button>
+<div class="box"><h3>➕ ADD NEW PRODUCT</h3>
+<input id="aName" placeholder="Product Name"><select id="aCat"><option>T-Shirt</option><option>Hoodie</option><option>Dress</option><option>Shirt</option><option>Jeans</option><option>Cap</option></select>
+<input id="aPrice" type="number" placeholder="Price - 25000"><input id="aOld" type="number" placeholder="Old Price - 35000">
+<input id="aImg" placeholder="Image Link https://...jpg"><textarea id="aDesc" placeholder="Product Description"></textarea>
+<button class="btn" onclick="addP()">➕ ADD PRODUCT</button></div>
+<div class="box"><h3>✏️ CHANGE PRICE</h3><select id="eId"></select><input id="ePrice" type="number" placeholder="New Price"><input id="eOld" type="number" placeholder="New Old Price"><button class="btn" onclick="editP()">💾 UPDATE PRICE</button></div>
+<div class="box"><h3>🚚 CHANGE DELIVERY PRICE</h3><label>Dar es Salaam</label><input id="aDar" type="number"><label>Mwanza / Arusha</label><input id="aMwa" type="number"><label>Other Regions</label><input id="aOth" type="number"><button class="btn" onclick="saveD()">💾 SAVE DELIVERY</button></div>
+<div class="box"><h3>📦 ALL PRODUCTS (<span id="cnt">0</span>)</h3><div id="list"></div><button class="btn" style="background:#999;color:#fff" onclick="resetShop()">🔄 Restore Default 6 Products</button><button class="btn" style="background:#222;color:#fff" onclick="logout()">🚪 Logout Admin</button></div>
+</div>
+<script>
+let DEF=[
+{id:0,c:"T-Shirt",n:"T-Shirt Vision Rise - White",p:25000,o:35000,r:"★★★★★ (128)",d:"100% Cotton.",im:["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"],rv:"John - Dar: Very nice!"},
+{id:1,c:"Hoodie",n:"Hoodie Vision Rise - Purple",p:45000,o:60000,r:"★★★★★ (89)",d:"Warm Hoodie.",im:["https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"],rv:"Kelvin - Arusha: Best!"},
+{id:2,c:"Dress",n:"Women Dress - Vision Rise",p:35000,o:50000,r:"★★★★☆ (64)",d:"Beautiful dress.",im:["https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"],rv:"Zawadi - Mbeya: Beautiful!"},
+{id:3,c:"Shirt",n:"Men Shirt - Vision Rise",p:30000,o:42000,r:"★★★★★ (102)",d:"Smart shirt.",im:["https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"],rv:"Musa - Dar: Fits well!"},
+{id:4,c:"Jeans",n:"Jeans - Vision Rise",p:40000,o:55000,r:"★★★★☆ (77)",d:"Strong jeans.",im:["https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"],rv:"Baraka - Tanga: Strong!"},
+{id:5,c:"Cap",n:"Cap Vision Rise - Gold Logo",p:15000,o:20000,r:"★★★★★ (210)",d:"Cool cap.",im:["https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600"],rv:"Imran - Shinyanga: Nice!"}
+];
+let P=[];try{P=JSON.parse(localStorage.getItem("VR_PRODUCTS")||"null")||DEF}catch(e){P=DEF}
+let DLY={dar:5000,mwa:8000,oth:12000};try{DLY=JSON.parse(localStorage.getItem("VR_DELIVERY")||"null")||DLY}catch(e){}
+function saveP(){localStorage.setItem("VR_PRODUCTS",JSON.stringify(P))}
+function login(){if(document.getElementById("pw").value!=="january"){alert("Wrong Password!");return}document.getElementById("loginBox").classList.add("hidden");document.getElementById("adminBox").classList.remove("hidden");render()}
+function logout(){document.getElementById("adminBox").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden")}
+function render(){document.getElementById("aDar").value=DLY.dar;document.getElementById("aMwa").value=DLY.mwa;document.getElementById("aOth").value=DLY.oth;document.getElementById("cnt").innerText=P.length;document.getElementById("eId").innerHTML=P.map(p=>`<option value="${p.id}">${p.n} - ${p.p} TZS</option>`).join("");document.getElementById("list").innerHTML=P.map(p=>`<div class="card"><img src="${p.im[0]}"><div style="flex:1"><b>${p.n}</b><br>${p.p.toLocaleString()} TZS | ${p.c}</div><button class="btnd" onclick="delP(${p.id})">DELETE</button></div>`).join("")}
+function addP(){let n=document.getElementById("aName").value;let c=document.getElementById("aCat").value;let pr=Number(document.getElementById("aPrice").value);let ol=Number(document.getElementById("aOld").value||pr);let img=document.getElementById("aImg").value||"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600";let ds=document.getElementById("aDesc").value||"Best quality product from Vision Rise.";if(!n||!pr){alert("Fill name and price!");return}let nid=P.length?Math.max(...P.map(x=>x.id))+1:0;P.push({id:nid,c:c,n:n,p:pr,o:ol,r:"★★★★★ (0)",d:ds,im:[img],rv:"No reviews yet."});saveP();render();alert("✅ Product Added! Open index.html to see it.");document.getElementById("aName").value="";document.getElementById("aPrice").value="";document.getElementById("aImg").value=""}
+function editP(){let id=Number(document.getElementById("eId").value);let np=Number(document.getElementById("ePrice").value);let no=Number(document.getElementById("eOld").value);if(!np){alert("Enter new price!");return}let p=P.find(x=>x.id==id);p.p=np;if(no)p.o=no;saveP();render();alert("✅ Price Updated!")}
+function delP(id){if(!confirm("Are you sure to delete?"))return;P=P.filter(p=>p.id!==id);saveP();render()}
+function saveD(){DLY={dar:Number(document.getElementById("aDar").value),mwa:Number(document.getElementById("aMwa").value),oth:Number(document.getElementById("aOth").value)};localStorage.setItem("VR_DELIVERY",JSON.stringify(DLY));alert("✅ Delivery Saved!")}
+function resetShop(){if(!confirm("Restore default 6 products?"))return;localStorage.removeItem("VR_PRODUCTS");P=DEF;saveP();render()}
+</script></body></html>
