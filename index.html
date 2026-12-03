@@ -35,7 +35,7 @@
 .txt-icon{font-weight:900;color:#3d0a5e;background:#f3e8ff;border-radius:8px;padding:2px 6px;font-size:13px}
 .small-img{width:26px;height:26px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:6px}
 .nav-img{width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 2px}
-</style></head><body>
+</style></head><div id="loadingScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="logo.jpg" onerror="this.style.display='none'" style="width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid #ffcc00"><h2 style="color:#3d0a5e;margin:12px 0 0">VISION <span style="color:#c9a227">RISE</span></h2><p style="color:#666">see it, believe it, rise to achieve it</p><p style="font-size:28px">...</p><p style="color:#888">Loading...</p><p style="color:#ffcc00;font-weight:bold">Created by imranJs.coder</p></div><body>
 <div class="page show" id="pHome">
 <div class="top"><div class="search"><span>🔍</span><input id="searchIn" placeholder="Search in Vision Rise..." oninput="doSearch()"><b>VISION RISE</b></div></div>
 <div class="banner"><h1>VISION <span>RISE</span> MEGA SALE</h1><p>The Best Time To Buy - Up To 40% OFF</p><br><span> see it, believe it, rise to achieve it</span></div>
@@ -165,4 +165,4 @@ function applyShopSettings(){
 // Run on load + kila baada ya sekunde 1 - ili ikibadilika Admin, Site Kuu ibadilike mara moja
 window.addEventListener("load", applyShopSettings);
 setInterval(applyShopSettings, 1000);
-</script></body></html>
+</script><div style="text-align:center;padding:18px;background:#3d0a5e;color:#fff;margin-top:20px"><b>VISION RISE</b><br>see it, believe it, rise to achieve it<br><br><span style="color:#ffcc00">Created by imranJs.coder</span></div><script>setTimeout(()=>{let l=document.getElementById("loadingScreen"); if(l) l.style.display="none"},1500)</script></body></html>
