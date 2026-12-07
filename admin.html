@@ -1,177 +1,98 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VISION RISE - ADMIN</title><style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f2f2f2}
-.head{background:#3d0a5e;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}.head b{font-size:22px}.head span{color:#ffcc00}
-.box{background:#fff;margin:12px;padding:16px;border-radius:12px}.box h3{margin:0 0 10px}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:17px}
-.btn{background:#3d0a5e;color:#fff;border:none;padding:13px;width:100%;border-radius:8px;font-weight:bold;font-size:18px;cursor:pointer}.btn-gold{background:#ffcc00;color:#3d0a5e}
-.tabs{display:flex;background:#fff;margin:12px;border-radius:10px;overflow:hidden}.tabs button{flex:1;padding:13px;border:none;background:none;font-weight:bold;font-size:16px;cursor:pointer}.tabs button.a{background:#3d0a5e;color:#fff}
-.tab{display:none}.tab.show{display:block}
-.prod-row{background:#fff;margin:10px 12px;padding:12px;border-radius:10px;display:flex;gap:10px;align-items:center}.prod-row img{width:70px;height:70px;object-fit:cover;border-radius:8px}.prod-row b{font-size:17px}.prod-row button{border:none;padding:8px 10px;border-radius:6px;cursor:pointer}
-.order-row{background:#fff;margin:10px 12px;padding:14px;border-radius:10px}.order-row b{font-size:18px}
-.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px}.stat div{background:#fff;padding:14px;border-radius:10px;text-align:center}.stat b{font-size:24px;color:#3d0a5e;display:block}.stat span{font-size:13px;color:#666}
-.small-img{width:100%;height:150px;object-fit:cover;border-radius:8px;margin:6px 0}
-</style></head><div id="loadingScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center"><img src="logo.jpg" onerror="this.style.display='none'" style="width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid #ffcc00"><h2 style="color:#3d0a5e;margin:12px 0 0">VISION <span style="color:#c9a227">RISE</span></h2><p style="color:#666">see it, believe it, rise to achieve it</p><p style="font-size:28px">...</p><p style="color:#888">Loading...</p><p style="color:#ffcc00;font-weight:bold">Created by imranJs.coder</p></div><body>
-<div class="head" style="display:flex;justify-content:space-between;align-items:center;padding:16px;background:#3d0a5e"><b style="color:#fff;font-size:20px">VISION <span style="color:#ffcc00">RISE</span> ADMIN</b><button onclick="location.href='index.html'" style="background:#ffcc00;border:none;padding:8px 14px;border-radius:6px;font-weight:bold">View Site</button></div>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Rise - Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f2f2f2;display:flex}
+.sidebar{width:220px;background:#111;min-height:100vh;color:#fff;padding:20px;position:fixed}
+.sidebar h2{color:#FFD700;margin-bottom:30px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:12px;border-radius:8px;margin-bottom:5px}
+.sidebar a.active,.sidebar a:hover{background:#FFD700;color:#000}
+.main{margin-left:220px;flex:1;padding:20px;width:100%}
+.cards{display:flex;gap:15px;flex-wrap:wrap}
+.card{background:#fff;padding:20px;border-radius:12px;flex:1;min-width:150px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card h3{font-size:28px}
+.card p{color:gray}
+.form{background:#fff;padding:20px;border-radius:12px;margin-top:20px}
+.form h3{margin-bottom:15px}
+input,select{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:8px}
+button{background:#111;color:#fff;padding:12px 20px;border:none;border-radius:8px;cursor:pointer;width:100%;font-weight:bold}
+button:hover{background:#FFD700;color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px;margin-top:20px}
+.product{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.product img{width:100%;height:180px;object-fit:cover}
+.product div{padding:12px}
+.del{background:red;margin-top:8px}
+@media(max-width:700px){.sidebar{width:60px;padding:10px}.sidebar a{font-size:12px}.main{margin-left:60px}}
+</style>
+</head>
+<body>
 
-<!-- LOGIN -->
-<div style="text-align:center;padding:20px 0 0;background:#fff">
-<img src="logo.jpg" onerror="this.style.display='none'" style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid #ffcc00;display:block;margin:0 auto;background:#fff">
-<h2 style="color:#3d0a5e;margin:10px 0 0;text-align:center">VISION <span style="color:#c9a227">RISE</span></h2>
-<p style="color:#666;margin:4px 0 0;text-align:center;font-size:14px">see it, believe it, rise to achieve it</p>
-<p style="color:#3d0a5e;font-weight:bold;text-align:center;margin:4px 0 0">ADMIN LOGIN</p>
-</div><div id="loginBox" class="box"><h3>Admin Login</h3><p>Default Password: <b>admin123</b></p><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn" onclick="adminLogin()">LOGIN AS ADMIN</button><p id="msg" style="color:red"></p><button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="resetAdmin()">Forgot Password? Click To Reset To admin123</button><p style="color:#888;font-size:13px">Master Password pia inafanya kazi: <b>vision123</b></p><p style="color:#888">Ubadilishe password baada ya kuingia kwenye Settings hapa chini.</p></div>
-
-<!-- DASHBOARD -->
-
-<div id="adminSettingsBox" style="background:#fff;padding:16px;border-radius:10px;margin:16px">
-<h3>Shop Settings - Change Name & Phone</h3>
-<label>Shop Name:</label><br>
-<input id="shopNameInput" placeholder="VISION RISE" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:6px"><br>
-<label>Phone Number:</label><br>
-<input id="shopPhoneInput" placeholder="+255 700 000 000" style="width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:6px"><br>
-<button onclick="saveShopSettings()" style="background:#3d0a5e;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:bold;width:100%">SAVE - Change on Main Site Too</button>
-<p id="settingsSaved" style="color:green"></p>
+<div class="sidebar">
+<h2>VISION RISE</h2>
+<a href="#" class="active">🏠 Dashboard</a>
+<a href="#">📦 Bidhaa</a>
+<a href="#">🛒 Orders</a>
+<a href="index.html">🌐 Angalia Website</a>
 </div>
-<div id="dash" style="display:none">
-<div class="stat"><div><b id="sProd">0</b><span>Products</span></div><div><b id="sOrder">0</b><span>Orders</span></div><div><b id="sSales">0</b><span>Sales TSh</span></div></div>
-<div class="tabs"><button class="a" id="t1" onclick="showTab('tabProd')">Products</button><button id="t2" onclick="showTab('tabOrder')">Orders</button><button id="t3" onclick="showTab('tabAdd')">Add Product</button><button id="t4" onclick="showTab('tabSet')">Settings</button></div>
 
-<div class="tab show" id="tabProd"><div class="box"><h3>All Products - Bonyeza Edit / Delete</h3><input placeholder="Search product..." oninput="renderProds(this.value)"></div><div id="prodList"></div></div>
+<div class="main">
+<h1>Karibu Admin 👋</h1>
+<p style="color:gray">Vision Rise - Duka lako</p>
 
-<div class="tab" id="tabOrder"><div class="box"><h3>Orders From Customers</h3><p>Orders zinakuja hapa ukiwa na customer ame-order. Change status: Pending -> In Transit -> Delivered</p></div><div id="orderList"></div><button class="btn btn-gold" style="margin:12px;width:calc(100% - 24px)" onclick="clearOrders()">Clear All Orders</button></div>
+<div class="cards">
+<div class="card"><h3 id="totalP">0</h3><p>Bidhaa Zote</p></div>
+<div class="card"><h3 id="totalStock">0</h3><p>Stock Iliyopo</p></div>
+<div class="card"><h3>0</h3><p>Orders Leo</p></div>
+</div>
 
-<div class="tab" id="tabAdd"><div class="box"><h3 id="addTitle">Add New Product</h3>
-<input id="pName" placeholder="Product Name - mfano: T-Shirt Vision Rise">
-<input id="pPrice" type="number" placeholder="Price - mfano: 25000">
-<input id="pOld" type="number" placeholder="Old Price - mfano: 35000 (optional)">
-<select id="pCat"><option>T-Shirt</option><option>Hoodie</option><option>Dress</option><option>Shirt</option><option>Jeans</option><option>Cap</option></select>
-<input id="pDesc" placeholder="Description - mfano: 100% Cotton, very soft">
-<label>Product Picture:</label>
-<input type="file" id="pFile" accept="image/*" onchange="previewImg(event)">
-<img id="pPrev" class="small-img" style="display:none">
-<input id="pImg" placeholder="Au weka Image Link - https://...">
-<button class="btn btn-gold" onclick="saveProduct()">SAVE PRODUCT - Itaonekana Kwenye Site</button>
-<button class="btn" style="background:#eee;color:#333;margin-top:8px" onclick="resetForm()">Clear Form</button>
-</div></div>
+<div class="form">
+<h3>➕ Weka Bidhaa Mpya</h3>
+<input id="name" placeholder="Jina la bidhaa - mfano: Sneaker White">
+<input id="price" type="number" placeholder="Bei - mfano: 45000">
+<select id="cat"><option>Viatu</option><option>Nguo</option><option>Saa</option><option>Vipodozi</option><option>Mengine</option></select>
+<input id="stock" type="number" placeholder="Stock - mfano: 10">
+<input id="img" placeholder="Link ya picha (au chagua chini)">
+<input type="file" id="fileImg" accept="image/*">
+<button onclick="addProduct()">WEKA BIDHAA</button>
+</div>
 
-<div class="tab" id="tabSet"><div class="box"><h3>Admin Settings</h3>
-<label>WhatsApp Number (customers wanatuma order hapa)</label><input id="setWA" placeholder="255794983957">
-<label>M-Money Number</label><input id="setMpesa" placeholder="0794983957 - JANUARY">
-<label>M-Money Name</label><input id="setMpesaName" placeholder="JANUARY">
-<label>New Admin Password</label><input id="setPass" placeholder="New password">
-<button class="btn" onclick="saveSettings()">SAVE SETTINGS</button>
-</div><div class="box"><h3>Danger</h3></div></div>
+<h3 style="margin-top:20px">Bidhaa Zangu</h3>
+<div class="grid" id="list"></div>
 </div>
 
 <script>
-let P=[];try{P=JSON.parse(localStorage.getItem("VR_PRODUCTS")||"null")||[]}catch(e){P=[]}
-let orders=[];try{orders=JSON.parse(localStorage.getItem("VR_ORDERS")||"[]")}catch(e){orders=[]}
-let editId=null;
-let ADMIN_PASS = localStorage.getItem("VR_ADMIN_PASS") || "admin123";
-let SET = JSON.parse(localStorage.getItem("VR_SETTINGS")||'{"wa":"255794983957","mpesa":"0794983957 - JANUARY"}');
-
-function adminLogin(){
- let v=document.getElementById("adminPass").value;
- if(v===ADMIN_PASS || v==="vision123"){localStorage.setItem("VR_ADMIN_LOGGED","1");showDash()}else{document.getElementById("msg").innerText="Wrong password!"}
-}
-function resetAdmin(){
-  localStorage.setItem("VR_ADMIN_PASS","admin123");
-  localStorage.removeItem("VR_ADMIN_LOGGED");
-  ADMIN_PASS="admin123";
-  alert("RESET DONE! Now tumia password: admin123");
-  document.getElementById("adminPass").value="admin123";
-}
-function showDash(){document.getElementById("loginBox").style.display="none";document.getElementById("dash").style.display="block";loadAll()}
-function logoutAdmin(){localStorage.removeItem("VR_ADMIN_LOGGED");location.reload()}
-if(localStorage.getItem("VR_ADMIN_LOGGED")==="1") showDash();
-
-function showTab(id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('a'));let m={tabProd:'t1',tabOrder:'t2',tabAdd:'t3',tabSet:'t4'};document.getElementById(m[id]).classList.add('a')}
-
-function loadAll(){
- document.getElementById("sProd").innerText=P.length;
- document.getElementById("sOrder").innerText=orders.length;
- let tot=orders.reduce((a,o)=>a+(o.total||0),0);
- document.getElementById("sSales").innerText=tot.toLocaleString();
- document.getElementById("setWA").value=SET.wa||"";
- document.getElementById("setMpesa").value=SET.mpesa||"";
- renderProds(""); renderOrders();
-}
-function renderProds(q){
- let list=P.filter(p=>!q||p.n.toLowerCase().includes(q.toLowerCase()));
- document.getElementById("prodList").innerHTML=list.map(p=>`<div class="prod-row"><img src="${p.im[0]}"><div style="flex:1"><b>${p.n}</b><br>${p.p.toLocaleString()} TSh - ${p.c}<br>${p.d||""}</div><button style="background:#ffcc00" onclick="editProd(${p.id})">Edit</button><button style="background:#ffdddd" onclick="delProd(${p.id})">Delete</button></div>`).join("") || "<p style='padding:12px'>No products</p>";
-}
-function renderOrders(){
- document.getElementById("orderList").innerHTML=orders.map((o,i)=>`<div class="order-row"><b>Order #${o.id}</b> - <span style="color:#3d0a5e">${o.status}</span><br>Name: ${o.name} | Phone: ${o.phone}<br>Region: ${o.region} | ${o.district}<br>Items: ${o.items}<br>Total: ${(o.total||0).toLocaleString()} TSh<br>${o.date}<br><br><select onchange="changeStatus(${i},this.value)"><option>${o.status}</option><option>Pending Payment</option><option>In Transit</option><option>Delivered</option><option>Refund</option></select><br><button style="background:#3d0a5e;color:#fff;border:none;padding:8px 12px;border-radius:6px;margin-top:6px" onclick="callCust('${o.phone}')">Call / WhatsApp Customer</button></div>`).join("") || "<p style='padding:12px'>No orders yet. Orders zitaonekana hapa customer akisha order.</p>";
-}
-function changeStatus(i,v){orders[i].status=v;localStorage.setItem("VR_ORDERS",JSON.stringify(orders));loadAll();alert("Status changed to "+v)}
-function callCust(ph){window.open("https://wa.me/"+ph.replace(/^0/,"255"),"_blank")}
-function clearOrders(){if(!confirm("Delete all orders?"))return;orders=[];localStorage.setItem("VR_ORDERS",JSON.stringify(orders));loadAll()}
-
-function previewImg(e){
- let f=e.target.files[0]; if(!f) return;
- let r=new FileReader(); r.onload=function(){document.getElementById("pPrev").src=r.result; document.getElementById("pPrev").style.display="block"; document.getElementById("pImg").value=r.result}; r.readAsDataURL(f);
-}
-function resetForm(){editId=null;document.getElementById("addTitle").innerText="Add New Product";["pName","pPrice","pOld","pDesc","pImg"].forEach(id=>document.getElementById(id).value="");document.getElementById("pPrev").style.display="none"}
-function editProd(id){
- let p=P.find(x=>x.id==id); if(!p) return; editId=id;
- document.getElementById("addTitle").innerText="Edit Product - "+p.n;
- document.getElementById("pName").value=p.n; document.getElementById("pPrice").value=p.p; document.getElementById("pOld").value=p.o||""; document.getElementById("pCat").value=p.c; document.getElementById("pDesc").value=p.d||""; document.getElementById("pImg").value=p.im[0];
- document.getElementById("pPrev").src=p.im[0]; document.getElementById("pPrev").style.display="block";
- showTab('tabAdd');
-}
-function delProd(id){if(!confirm("Delete this product?"))return; P=P.filter(x=>x.id!==id); localStorage.setItem("VR_PRODUCTS",JSON.stringify(P)); loadAll()}
-function saveProduct(){
- let n=document.getElementById("pName").value, pr=parseInt(document.getElementById("pPrice").value), oldP=parseInt(document.getElementById("pOld").value||"0"), c=document.getElementById("pCat").value, d=document.getElementById("pDesc").value, img=document.getElementById("pImg").value;
- if(!n||!pr||!img){alert("Fill Name, Price and Picture");return}
- if(editId!==null){let p=P.find(x=>x.id==editId); p.n=n; p.p=pr; p.o=oldP||pr; p.c=c; p.d=d; p.im=[img]; alert("Product Updated!")} else {let nid=Date.now(); P.push({id:nid,c:c,n:n,p:pr,o:oldP||pr,d:d,im:[img]}); alert("Product Added! Itaonekana kwenye site sasa.")}
- localStorage.setItem("VR_PRODUCTS",JSON.stringify(P)); resetForm(); loadAll(); showTab('tabProd');
-}
-function saveSettings(){
- SET.wa=document.getElementById("setWA").value; SET.mpesa=document.getElementById("setMpesa").value;
- let np=document.getElementById("setPass").value; if(np){ADMIN_PASS=np; localStorage.setItem("VR_ADMIN_PASS",np)}
- localStorage.setItem("VR_SETTINGS",JSON.stringify(SET)); alert("Settings Saved!");
-}
-</script><script>
-function saveShopSettings(){
-  let name=document.getElementById("shopName")?.value || document.getElementById("settingShopName")?.value || "VISION RISE";
-  let phone=document.getElementById("shopPhone")?.value || document.getElementById("settingPhone")?.value || "";
-  let email=document.getElementById("shopEmail")?.value || "";
-  let s={name:name, phone:phone, email:email};
-  localStorage.setItem("VR_SETTINGS", JSON.stringify(s));
-  alert("Saved! Now it will show on Main Site too");
-  location.reload();
-}
-function loadShopSettings(){
-  let s=JSON.parse(localStorage.getItem("VR_SETTINGS")||"{}");
-  if(document.getElementById("shopName")) document.getElementById("shopName").value=s.name||"VISION RISE";
-  if(document.getElementById("shopPhone")) document.getElementById("shopPhone").value=s.phone||"";
-  if(document.getElementById("settingShopName")) document.getElementById("settingShopName").value=s.name||"";
-  if(document.getElementById("settingPhone")) document.getElementById("settingPhone").value=s.phone||"";
-}
-loadShopSettings();
-</script><div style="text-align:center;padding:18px;background:#3d0a5e;color:#fff;margin-top:20px"><b>VISION RISE</b><br>see it, believe it, rise to achieve it<br><br><span style="color:#ffcc00">Created by imranJs.coder</span></div><script>setTimeout(()=>{let l=document.getElementById("loadingScreen"); if(l) l.style.display="none"},1500)</script><script>
-function saveShopSettings(){
-  let name=document.getElementById("shopNameInput").value || "VISION RISE";
-  let phone=document.getElementById("shopPhoneInput").value || "";
-  localStorage.setItem("VR_SETTINGS", JSON.stringify({name:name, phone:phone}));
-  document.getElementById("settingsSaved").innerText="Saved! Main Site will now show: "+name+" - "+phone;
-  alert("Saved! Main Site updated");
-}
-// Load saved
-(function(){ let s=JSON.parse(localStorage.getItem("VR_SETTINGS")||"{}"); if(document.getElementById("shopNameInput")) document.getElementById("shopNameInput").value=s.name||""; if(document.getElementById("shopPhoneInput")) document.getElementById("shopPhoneInput").value=s.phone||""; })();
-</script><script>
-function getProducts(){ return JSON.parse(localStorage.getItem("VR_PRODUCTS")||"[]"); }
-function saveProducts(list){ localStorage.setItem("VR_PRODUCTS", JSON.stringify(list)); if(typeof renderProducts==="function") renderProducts(); }
+let products = JSON.parse(localStorage.getItem('visionrise_products')||'[]');
+let fileUrl = '';
+document.getElementById('fileImg').addEventListener('change', e=>{
+  let r = new FileReader();
+  r.onload = ()=>{ fileUrl = r.result; }
+  r.readAsDataURL(e.target.files[0]);
+});
+function save(){ localStorage.setItem('visionrise_products', JSON.stringify(products)); render(); }
 function addProduct(){
-  let name=prompt("Product Name (Clothes / Outfit):"); if(!name) return;
-  let price=prompt("Price (TSh):"); if(!price) return;
-  let img=prompt("Image URL (or leave empty):")||"https://via.placeholder.com/300x300/3d0a5e/ffffff?text="+encodeURIComponent(name);
-  let list=getProducts(); list.push({name:name, price:price, img:img, id:Date.now()});
-  saveProducts(list); alert("Product Added: "+name);
+  let n = document.getElementById('name').value;
+  let p = document.getElementById('price').value;
+  let c = document.getElementById('cat').value;
+  let s = document.getElementById('stock').value;
+  let im = fileUrl || document.getElementById('img').value || 'https://via.placeholder.com/300';
+  if(!n || !p) return alert('Weka jina na bei!');
+  products.push({name:n, price:p, cat:c, stock:s, img:im});
+  save();
+  document.getElementById('name').value=''; document.getElementById('price').value='';
+  alert('Imeongezwa! ✅');
 }
-function deleteProduct(id){
-  if(!confirm("Delete this product?")) return;
-  let list=getProducts().filter(p=>String(p.id)!==String(id));
-  saveProducts(list); alert("Product Deleted");
+function del(i){ if(confirm('Ufute hii?')){ products.splice(i,1); save(); } }
+function render(){
+  document.getElementById('totalP').innerText = products.length;
+  document.getElementById('totalStock').innerText = products.reduce((a,b)=>a+Number(b.stock||0),0);
+  document.getElementById('list').innerHTML = products.map((x,i)=>`
+  <div class="product"><img src="${x.img}"><div><b>${x.name}</b><p>${x.cat} - Stock: ${x.stock}</p><b style="color:green">${Number(x.price).toLocaleString()} Tsh</b><button class="del" onclick="del(${i})">Futa</button></div></div>`).join('') || '<p>Hakuna bidhaa bado. Weka ya kwanza juu.</p>';
 }
-</script></body></html>
+render();
+</script>
+</body>
+</html>
